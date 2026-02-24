@@ -79,9 +79,10 @@ bool singly_list_insert(SinglyList *list, size_t index, const void *element){
     if(!list || index > list->length || !element) return false;
     Node *node_to_insert = node_create(element, list->element_size);
 
+    // insert into the head of singly list
     if(index == 0) {
-        node_to_insert->next = list->head;
-        list->head = node_to_insert;
+        node_to_insert->next = list->head;    // new node point to the original head
+        list->head = node_to_insert;          // update the head node
     }
     else{
         Node *current = list->head;
@@ -91,8 +92,8 @@ bool singly_list_insert(SinglyList *list, size_t index, const void *element){
             current = current->next;
         }
 
-        node_to_insert->next = current->next;
-        current->next = node_to_insert;
+        node_to_insert->next = current->next;  // new node point to the next node of the current node
+        current->next = node_to_insert;        // current node point to the new node
     }
 
     list->length++;
@@ -165,10 +166,13 @@ bool singly_list_remove(SinglyList *list, size_t index, void *element){
 */
 bool singly_list_remove_at(SinglyList *list, Node *node, void* element){
     if(!list || !node || !element) return false;
+    
     Node *node_to_remove = node->next;
     if(!node_to_remove) return false;
-    memcpy(node_to_remove->data, element, list->element_size);
+    
+    memcpy(element, node_to_remove->data, list->element_size);
     node->next = node_to_remove->next;
+    
     free(node_to_remove->data);
     free(node_to_remove);
     list->length--;
@@ -179,7 +183,7 @@ bool singly_list_remove_at(SinglyList *list, Node *node, void* element){
  * @brief: find an element in the list
  * @param list[in]: pointer to the singly list
  * @param element[in]: pointer to the element to be found
- * @param index[out]: pointer to the index of the element
+ * @param index[out]: pointer to the index of the element first to be found
  * @return: true if success, false otherwise
 */
 bool singly_list_find(const SinglyList *list, const void *element, size_t *index){

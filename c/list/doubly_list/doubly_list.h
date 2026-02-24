@@ -29,7 +29,9 @@ bool doubly_list_insert(DoublyList *list, size_t index, const void *element);
 
 bool doubly_list_insert_at(DoublyList *list, Node *node, const void *element);
 
-bool doubly_list_remove(DoublyList *list, size_t index);
+bool doubly_list_remove(DoublyList *list, size_t index, void *element);
+
+bool doubly_list_remove_at(DoublyList *list, Node *node, void *element);
 
 bool doubly_list_find(const DoublyList *list, const void *element, size_t *index);
 
